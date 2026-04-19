@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Загрузка файлов</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        .flash.success {
+            background: #e8f7e8;
+            border: 1px solid #93d293;
+            color: #1f6b1f;
+        }
+
+        .flash.error {
+            background: #fdeaea;
+            border: 1px solid #e1a1a1;
+            color: #8b1e1e;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+
+        tr:nth-child(even) {
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <h1>Загрузка файлов</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Загрузить</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Пользовательское имя файла</th>
+                <th>Имя файла (UUID)</th>
+                <th>Расширение</th>
+                <th>Путь к файлу на сервере</th>
+                <th>Дата загрузки</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for file in files %}
+                <tr>
+                    <td>{{ file.user_filename }}</td>
+                    <td>{{ file.uuid_filename }}</td>
+                    <td>{{ file.extension if file.extension else "—" }}</td>
+                    <td>
+                        <a href="{{ url_for('open_uploaded_file', filepath=file.file_path) }}" target="_blank">
+                            {{ file.file_path }}
+                        </a>
+                    </td>
+                    <td>{{ file.upload_date }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5">Файлы еще не загружены.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

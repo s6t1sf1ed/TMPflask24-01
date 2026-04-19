@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# venvы
+*/venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# env
+.env
+.env.*
+
+# Flask & SQLite
+*/instance/
+*.db
+*.sqlite3
+
+# jsonы юзеров и картинок
+*/users.json
+*/filebase.json
+
+# Uploaded files
+*/uploads/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
